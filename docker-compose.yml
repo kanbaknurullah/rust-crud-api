@@ -1,0 +1,29 @@
+version: '3.9'
+
+services:
+  rustcrud:
+    container_name: rustcrud
+    image: kanbaknurullah/rustcrud:1.0.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+        DATABASE_URL: postgres://postgres:postgres@rustdb:5432/postgres
+    ports:
+      - '8080:8080'
+    depends_on:
+      - rustdb
+  rustdb:
+    container_name: rustdb
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}
